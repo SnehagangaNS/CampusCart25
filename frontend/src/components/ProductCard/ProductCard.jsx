@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, MapPin, Tag } from 'lucide-react';
 import { formatCondition, formatCurrency, resolveImageUrl } from '../../utils/formatters';
@@ -5,6 +6,7 @@ import { StatusBadge } from '../common/UIPrimitives';
 
 export default function ProductCard({ product, onToggleWishlist, showWishlist = true }) {
   const imgUrl = resolveImageUrl(product.primaryImageUrl);
+  const [imgError, setImgError] = useState(false);
   const discount =
     product.originalPrice && Number(product.originalPrice) > Number(product.price)
       ? Math.round(((Number(product.originalPrice) - Number(product.price)) / Number(product.originalPrice)) * 100)
@@ -14,10 +16,11 @@ export default function ProductCard({ product, onToggleWishlist, showWishlist = 
     <div className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
         <Link to={`/products/${product.id}`} className="block h-full w-full">
-          {imgUrl ? (
+          {imgUrl && !imgError ? (
             <img
               src={imgUrl}
               alt={product.title}
+              onError={() => setImgError(true)}
               className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
             />
           ) : (

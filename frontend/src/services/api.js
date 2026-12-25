@@ -8,7 +8,7 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('campuscart_token');
+  const token = sessionStorage.getItem('campuscart_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -19,8 +19,8 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error?.response?.status === 401) {
-      localStorage.removeItem('campuscart_token');
-      localStorage.removeItem('campuscart_user');
+      sessionStorage.removeItem('campuscart_token');
+      sessionStorage.removeItem('campuscart_user');
     }
     return Promise.reject(error);
   }

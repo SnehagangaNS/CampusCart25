@@ -128,11 +128,20 @@ export default function ChatPage() {
                     conv.id === activeId ? 'bg-teal-50/70' : ''
                   }`}
                 >
-                  <img
-                    src={resolveImageUrl(conv.productImageUrl) || ''}
-                    alt={conv.productTitle}
-                    className="h-11 w-11 shrink-0 rounded-xl bg-slate-100 object-cover"
-                  />
+                  {conv.productImageUrl ? (
+                    <img
+                      src={resolveImageUrl(conv.productImageUrl)}
+                      alt={conv.productTitle}
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                      className="h-11 w-11 shrink-0 rounded-xl bg-slate-100 object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+                      <MessageSquare className="h-5 w-5" />
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <p className="truncate text-sm font-semibold text-slate-900">

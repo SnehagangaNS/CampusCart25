@@ -38,6 +38,7 @@ export default function ProductDetailsPage() {
 
   const [product, setProduct] = useState(null);
   const [selectedImage, setSelectedImage] = useState('');
+  const [imageError, setImageError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [buyerNote, setBuyerNote] = useState('');
@@ -185,10 +186,11 @@ export default function ProductDetailsPage() {
         {/* Image Gallery */}
         <div className="lg:col-span-7 space-y-3">
           <div className="card aspect-[4/3] overflow-hidden bg-slate-100">
-            {selectedImage ? (
+            {selectedImage && !imageError ? (
               <img
                 src={resolveImageUrl(selectedImage)}
                 alt={product.title}
+                onError={() => setImageError(true)}
                 className="h-full w-full object-contain bg-white"
               />
             ) : (
@@ -203,7 +205,10 @@ export default function ProductDetailsPage() {
               {product.images.map((img) => (
                 <button
                   key={img.id}
-                  onClick={() => setSelectedImage(img.imageUrl)}
+                  onClick={() => {
+                    setSelectedImage(img.imageUrl);
+                    setImageError(false);
+                  }}
                   className={`h-20 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition ${
                     selectedImage === img.imageUrl ? 'border-teal-700' : 'border-slate-200'
                   }`}
